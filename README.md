@@ -22,7 +22,7 @@ Requer Node ≥ 22.12. Na primeira vez dos testes: `npx playwright install chrom
 |---|---|
 | Endereço, WhatsApp, iFood, Linktree, horários, preços, Instagram, avaliações, mensagens do WhatsApp | `src/config/business.ts` |
 | Preparações, categorias, cardápio do dia | `src/data/menu.ts` |
-| Galeria | `src/data/gallery.ts` |
+| Galeria (dentro da seção Cardápio) | `src/data/gallery.ts` |
 | Depoimentos | `src/data/testimonials.ts` |
 | Equipe | `src/data/team.ts` |
 | Imagens fixas (hero, ambiente, buffet…) | `src/data/images.ts` |

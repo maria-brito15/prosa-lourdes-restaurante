@@ -1,17 +1,16 @@
 ---
 import Photo from '../ui/Photo.astro';
 import { menuCategories, menuItems, dailyMenu, dailyMenuNotice } from '../../data/menu';
-import { slots } from '../../data/images';
+import Gallery from './Gallery.astro';
 import { whatsappUrl, messages } from '../../config/business';
 
-const catImage: Record<string, keyof typeof slots> = { quentes: 'quentes', carnes: 'carnes', saladas: 'saladas', acompanhamentos: 'acompanhamentos' };
-const tones = ['terracotta', 'olive', 'mustard', 'coffee'] as const;
 const featured = menuItems.find((i) => i.featured && i.availability !== 'no');
+const listed = menuItems.filter((i) => !i.featured && i.availability !== 'no');
 const others = (cat: string) => menuItems.filter((i) => i.category === cat && !i.featured && i.availability !== 'no');
 ---
 <section id="cardapio" class="block on-alt" aria-labelledby="menu-title">
   <div class="wrap">
-    <p class="sec-num" data-fade>03 · Cardápio</p>
+    <p class="sec-num" data-fade>03 · Cardápio e galeria</p>
     <h2 id="menu-title" class="h2 mt-6 max-w-3xl" data-split>Do nosso fogão para a sua <em>mesa.</em></h2>
 
     {featured && (
@@ -23,29 +22,29 @@ const others = (cat: string) => menuItems.filter((i) => i.category === cat && !i
           {featured.description && <p class="mt-4 text-lg text-[var(--text-soft)]">{featured.description}</p>}
           {featured.price && <p class="mt-3 font-display text-2xl">{featured.price}</p>}
           {featured.availability === 'confirm' && (
-            <p class="mt-6 text-sm text-[var(--text-soft)]">Preparação lembrada pelos clientes. Para saber se está no buffet hoje, consulte a equipe.</p>
+            <p class="mt-6 text-sm text-[var(--text-soft)]">Para saber se está no buffet hoje, consulte a equipe.</p>
           )}
           <a href={whatsappUrl(messages.menu)} target="_blank" rel="noopener noreferrer" class="arrow-link mt-5 self-start">Consultar disponibilidade</a>
         </div>
       </article>
     )}
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {menuCategories.map((c, i) => (
-        <article data-fade>
-          <Photo file={slots[catImage[c.id]].file} alt={slots[catImage[c.id]].alt} label={c.placeholder} tone={tones[i]} sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" class="aspect-[4/5] w-full rounded-2xl" />
-          <h3 class="mt-4 font-display text-2xl">{c.label}</h3>
-          <p class="mt-1 text-[.95rem] text-[var(--text-soft)]">{c.text}</p>
-          {others(c.id).length > 0 && (
+    {listed.length > 0 && (
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {menuCategories.filter((c) => others(c.id).length > 0).map((c) => (
+          <div data-fade>
+            <h3 class="font-display text-2xl">{c.label}</h3>
             <ul class="mt-3 space-y-1 border-t border-[var(--line)] pt-3 text-[.95rem]">
               {others(c.id).map((it) => <li class="flex justify-between gap-3"><span>{it.name}</span>{it.price && <span class="font-semibold">{it.price}</span>}</li>)}
             </ul>
-          )}
-        </article>
-      ))}
-    </div>
+          </div>
+        ))}
+      </div>
+    )}
 
-    <aside class="mt-12 flex flex-col gap-3 border-t border-[var(--line)] pt-8 md:flex-row md:items-center md:justify-between" aria-label="Cardápio do dia">
+    <Gallery />
+
+    <aside class="mt-16 flex flex-col gap-3 border-t border-[var(--line)] pt-8 md:flex-row md:items-center md:justify-between" aria-label="Cardápio do dia">
       {dailyMenu ? (
         <div><h3 class="font-display text-2xl">Hoje no buffet</h3><ul class="mt-2 flex flex-wrap gap-2">{dailyMenu.items.map((d) => <li class="rounded-full border border-[var(--line)] px-3 py-1 text-sm">{d}</li>)}</ul></div>
       ) : (

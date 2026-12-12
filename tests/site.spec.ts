@@ -65,7 +65,7 @@ test('menu mobile abre, navega e fecha', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('#mobile-menu')).toBeHidden();
   await toggle.click();
-  await page.locator('#mobile-menu a[href="#galeria"]').click();
+  await page.locator('#mobile-menu a[href="#cardapio"]').click();
   await expect(page.locator('#mobile-menu')).toBeHidden();
 });
 

@@ -26,7 +26,7 @@ window.matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matc
 
 // Seção ativa
 const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
-const map: Record<string, string> = { filosofia: 'o-prosa', depoimentos: 'galeria', delivery: 'cardapio', reservas: 'onde-estamos', final: 'onde-estamos' };
+const map: Record<string, string> = { filosofia: 'o-prosa', depoimentos: 'cardapio', delivery: 'cardapio', reservas: 'onde-estamos', final: 'onde-estamos' };
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
@@ -34,7 +34,7 @@ const io = new IntersectionObserver((entries) => {
     links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === id)));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['inicio', 'o-prosa', 'buffet', 'cardapio', 'galeria', 'filosofia', 'depoimentos', 'delivery', 'reservas', 'onde-estamos', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+['inicio', 'o-prosa', 'buffet', 'cardapio', 'filosofia', 'depoimentos', 'delivery', 'reservas', 'onde-estamos', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 // Barra inferior (mobile): aparece após o hero; some no CTA final para não duplicar botões
 const bar = document.querySelector<HTMLElement>('[data-bar]');
