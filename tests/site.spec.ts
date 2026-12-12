@@ -81,7 +81,9 @@ test('galeria filtra por categoria', async ({ page }) => {
   await page.goto('/');
   const total = await page.locator('[data-item]').count();
   await page.click('[data-filter=saladas]');
-  await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(2);
+  const expected = await page.locator('[data-item][data-cat=saladas]').count();
+  expect(expected).toBeGreaterThan(0);
+  await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(expected);
   await expect(page.locator('[data-filter=saladas]')).toHaveAttribute('aria-pressed', 'true');
   await page.click('[data-filter=todos]');
   await expect(page.locator('[data-item]:not([hidden])')).toHaveCount(total);

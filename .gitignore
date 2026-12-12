@@ -6,3 +6,11 @@ test-results/
 playwright-report/
 .env
 .env.*
+
+# Fotografias do restaurante e capturas originais: não versionadas
+originals/
+src/assets/images/**/*.jpg
+src/assets/images/**/*.jpeg
+src/assets/images/**/*.png
+src/assets/images/**/*.webp
+src/assets/images/**/*.avif
