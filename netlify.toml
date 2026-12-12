@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  SITE_URL = "https://prosalourdesrestaurante.netlify.app"
 
 # Site 100% estático: nenhum fallback SPA é necessário.
 
