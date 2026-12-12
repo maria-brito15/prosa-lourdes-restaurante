@@ -26,6 +26,9 @@ import { business, fullAddress, mapsLink, whatsappUrl, messages, socialUrl, soci
       </div>
     </div>
     <hr class="rule mt-14" />
-    <p class="mt-6 text-sm text-[var(--text-soft-on-dark)]">© {new Date().getFullYear()} Prosa Lourdes · {fullAddress}</p>
+    <div class="mt-6 flex flex-col gap-2 text-sm text-[var(--text-soft-on-dark)] sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} Prosa Lourdes · {fullAddress}</p>
+      <p>Feito por <a class="inline-flex min-h-11 items-center font-medium text-[var(--accent)] underline underline-offset-4 hover:text-white" href="https://mariabdev.netlify.app/" target="_blank" rel="noopener noreferrer">Maria Brito</a> · ver portfólio</p>
+    </div>
   </div>
 </footer>
