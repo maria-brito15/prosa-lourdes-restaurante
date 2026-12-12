@@ -1,0 +1,19 @@
+---
+import Photo from '../ui/Photo.astro';
+import { slots } from '../../data/images';
+import { business, mapsLink } from '../../config/business';
+---
+<section id="final" class="relative on-dark overflow-hidden" aria-labelledby="final-title">
+  <div class="absolute inset-0 opacity-40" aria-hidden="true">
+    <Photo file={slots.final.file} alt="" label={slots.final.label} tone="coffee" sizes="100vw" class="h-full w-full" />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-coffee)] via-[rgb(51_42_34/.75)] to-[rgb(51_42_34/.6)]" aria-hidden="true"></div>
+  <div class="wrap relative py-28 text-center md:py-40">
+    <h2 id="final-title" class="h2 mx-auto max-w-4xl text-[length:clamp(2.4rem,6vw+.5rem,5.6rem)]" data-split>Uma boa refeição merece ser <em>compartilhada.</em></h2>
+    <p class="lead mx-auto mt-6" data-fade>Escolha seu momento, venha conhecer o Prosa e aproveite uma comida feita com carinho.</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3" data-fade>
+      <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="btn btn-gold">Como chegar</a>
+      <a href={business.ifoodUrl} target="_blank" rel="noopener noreferrer" class="btn btn-line">Pedir pelo iFood</a>
+    </div>
+  </div>
+</section>

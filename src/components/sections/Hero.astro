@@ -1,0 +1,40 @@
+---
+import Photo from '../ui/Photo.astro';
+import { slots } from '../../data/images';
+import { business } from '../../config/business';
+---
+<section id="inicio" class="relative overflow-hidden pt-[calc(var(--header-h)+2rem)] pb-16 lg:pb-24" aria-labelledby="hero-title">
+  <div class="absolute -right-40 -top-32 h-[34rem] w-[34rem] rounded-full bg-[var(--color-mustard)]/25 blur-3xl" aria-hidden="true"></div>
+  <div class="wrap relative grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-7 lg:pr-6">
+      <p class="sec-num" data-fade>Prosa Lourdes · Belo Horizonte</p>
+      <h1 id="hero-title" class="h1 mt-6 text-[length:var(--fs-h1)] leading-[.92] text-[var(--color-coffee)]" data-split>
+        Comida de casa. Feita com <em>carinho.</em>
+      </h1>
+      <p class="lead mt-8" data-fade>Sabores que acolhem, temperos que despertam lembranças e uma mesa sempre pronta para uma boa prosa.</p>
+      <div class="mt-10 flex flex-wrap gap-3" data-fade>
+        <a href="#onde-estamos" class="btn">Venha almoçar</a>
+        <a href={business.ifoodUrl} target="_blank" rel="noopener noreferrer" class="btn btn-line">Pedir pelo iFood</a>
+      </div>
+      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--line)] pt-5 text-sm" data-fade>
+        <div><dt class="label text-[var(--accent-ink)] !text-[.68rem]">Comida</dt><dd class="mt-1 font-display text-lg leading-tight">caseira e mineira</dd></div>
+        <div><dt class="label text-[var(--accent-ink)] !text-[.68rem]">Mesa</dt><dd class="mt-1 font-display text-lg leading-tight">buffet self-service</dd></div>
+        <div><dt class="label text-[var(--accent-ink)] !text-[.68rem]">Também</dt><dd class="mt-1 font-display text-lg leading-tight">delivery e viagem</dd></div>
+      </dl>
+    </div>
+    <div class="relative lg:col-span-5">
+      <div data-mask class="mx-auto w-full max-w-md lg:max-w-none">
+        <Photo file={slots.hero.file} alt={slots.hero.alt} label="Fotografia principal do Prosa" bracket tone="olive" priority sizes="(min-width:1024px) 40vw, 90vw" class="arch aspect-[4/5] w-full" />
+      </div>
+      <div class="drift absolute -bottom-8 left-1 w-[42%] max-w-[11rem] sm:-left-8 lg:-left-14" style="--r:-4deg">
+        <Photo file={slots.hero2.file} alt={slots.hero2.alt} label={slots.hero2.label} tone="terracotta" sizes="200px" widths={[240, 400]} class="blob aspect-square w-full border-[6px] border-[var(--color-cream)] shadow-xl" />
+      </div>
+      <svg class="spin-slow absolute -right-3 top-6 h-28 w-28 sm:-right-6 sm:h-32 sm:w-32" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="58" fill="#D8B66C" />
+        <defs><path id="ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" /></defs>
+        <text font-size="10.5" font-weight="600" fill="#332A22" font-family="DM Sans, sans-serif"><textPath href="#ring" textLength="258" lengthAdjust="spacing">TEMPERO DE MINAS · BOA PROSA · </textPath></text>
+        <path d="M60 46c-8 1-14 7-15 15 8 0 14-6 15-15Zm0 0c8 1 14 7 15 15-8 0-14-6-15-15Z" fill="#B96947" transform="translate(0 6)" />
+      </svg>
+    </div>
+  </div>
+</section>

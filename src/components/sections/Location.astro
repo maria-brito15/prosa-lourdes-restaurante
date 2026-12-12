@@ -1,0 +1,38 @@
+---
+import { MapPin, Phone, MessageCircle, Clock, ExternalLink } from '@lucide/astro';
+import { business, fullAddress, mapsLink, mapsEmbed, whatsappUrl, messages, hoursNote, telUrl, socialUrl, socialLabel } from '../../config/business';
+---
+<section id="onde-estamos" class="block" aria-labelledby="loc-title">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <p class="sec-num" data-fade>09 · Onde estamos</p>
+      <h2 id="loc-title" class="h2 mt-6" data-split>Estamos em Lourdes. Esperamos por <em>você.</em></h2>
+      <ul class="mt-10 space-y-6">
+        <li class="flex gap-4" data-fade><MapPin class="mt-1 shrink-0 text-[var(--accent-ink)]" size={22} aria-hidden="true" />
+          <address class="not-italic"><strong class="font-display text-xl font-medium">Prosa Lourdes</strong><br />{business.address}<br />{business.neighborhood}, {business.city} - {business.state}<br />CEP {business.postalCode}</address></li>
+        <li class="flex gap-4" data-fade><Clock class="mt-1 shrink-0 text-[var(--accent-ink)]" size={22} aria-hidden="true" />
+          <div>
+            {business.openingHours
+              ? <ul>{business.openingHours.map((h) => <li><strong class="font-medium">{h.days}:</strong> {h.hours}</li>)}</ul>
+              : <p class="max-w-xs text-[var(--text-soft)]">{hoursNote}</p>}
+            {!business.openingHours && <a class="arrow-link mt-1 !text-sm" href={whatsappUrl(messages.hours)} target="_blank" rel="noopener noreferrer">Confirmar horário</a>}
+          </div></li>
+        <li class="flex gap-4" data-fade><Phone class="mt-1 shrink-0 text-[var(--accent-ink)]" size={22} aria-hidden="true" />
+          <div><a class="font-medium underline-offset-4 hover:underline" href={telUrl}>{business.phoneDisplay}</a><br /><a class="inline-flex min-h-11 items-center gap-2 text-[var(--accent-ink)] font-medium" href={whatsappUrl(messages.general)} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" />Chamar no WhatsApp</a></div></li>
+        <li class="flex gap-4" data-fade><ExternalLink class="mt-1 shrink-0 text-[var(--accent-ink)]" size={22} aria-hidden="true" />
+          <a class="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline" href={socialUrl} target="_blank" rel="noopener noreferrer">{socialLabel} do Prosa</a></li>
+      </ul>
+      <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="btn mt-10">Abrir no Google Maps</a>
+      <dl class="mt-12 space-y-5 border-t border-[var(--line)] pt-8" data-fade>
+        {business.amenities.map((g) => (
+          <div><dt class="label !text-[.7rem] text-[var(--accent-ink)]">{g.title}</dt><dd class="mt-1 text-[.95rem] text-[var(--text-soft)]">{g.items.join(' · ')}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <div class="lg:col-span-7" data-fade>
+      <div class="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--color-cream-deep)]">
+        <iframe title={`Mapa: ${fullAddress}`} src={mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="block aspect-[4/3] w-full lg:aspect-auto lg:h-[34rem]"></iframe>
+      </div>
+    </div>
+  </div>
+</section>

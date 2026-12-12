@@ -1,0 +1,8 @@
+---
+const items = ['Comida caseira', 'Tempero mineiro', 'Buffet self-service', 'Delivery e viagem', 'Memória afetiva', 'Uma boa prosa'];
+---
+<div class="marquee on-olive overflow-hidden py-5" aria-hidden="true">
+  <div class="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-2xl italic sm:text-3xl">
+    {[0, 1].map(() => items.map((t) => <span class="flex items-center gap-10">{t}<span class="text-[var(--accent)] not-italic">✦</span></span>))}
+  </div>
+</div>

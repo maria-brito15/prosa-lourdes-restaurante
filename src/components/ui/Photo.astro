@@ -1,0 +1,40 @@
+---
+import { Picture } from 'astro:assets';
+import { findImage } from '../../utils/images';
+
+interface Props {
+  file?: string;
+  alt: string;
+  /** Rótulo do conteúdo esperado, exibido no placeholder. */
+  label: string;
+  tone?: 'olive' | 'terracotta' | 'mustard' | 'coffee' | 'cream';
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  class?: string;
+  /** Mostra o rótulo entre colchetes (fotografia principal). */
+  bracket?: boolean;
+}
+const { file, alt, label, tone = 'cream', sizes = '100vw', widths = [480, 800, 1200, 1800], priority = false, class: cls = '', bracket = false } = Astro.props;
+const img = await findImage(file);
+---
+<div class:list={['photo', cls]} data-photo data-real={img ? 'true' : 'false'}>
+  {img ? (
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={widths} sizes={sizes} class="zoom"
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding={priority ? 'sync' : 'async'} />
+  ) : (
+    <div class:list={['ph', `tone-${tone}`]} role="img" aria-label={`Espaço reservado: ${label}`}>
+      <svg class="plate" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" stroke-width="1.2" />
+        <circle cx="100" cy="100" r="74" stroke-width="1" />
+        <circle cx="100" cy="100" r="44" stroke-width=".8" stroke-dasharray="2 5" />
+        <path d="M148 40c-18 2-34 14-38 34 18-2 34-14 38-34Z" stroke-width="1.1" />
+        <path d="M52 150c10-14 26-20 40-18-6 14-22 22-40 18Z" stroke-width="1.1" />
+      </svg>
+      <p class="ph-label">
+        {bracket ? `[FOTOGRAFIA ${label.replace(/^Fotografia\s*/i, '').toUpperCase()}]` : 'Foto em breve'}
+        {!bracket && <span>{label}</span>}
+      </p>
+    </div>
+  )}
+</div>

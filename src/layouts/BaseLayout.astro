@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { business, mapsLink } from '../config/business';
+import fraunces from '../assets/fonts/fraunces-latin-wght-normal.woff2?url';
+import dmsans from '../assets/fonts/dm-sans-latin-wght-normal.woff2?url';
+
+interface Props { title?: string; description?: string; path?: string }
+const {
+  title = 'Prosa Lourdes | Comida Caseira e Mineira em Lourdes, BH',
+  description = 'Conheça o Prosa Lourdes, um restaurante de comida caseira e culinária mineira em Belo Horizonte. Venha almoçar, conheça nosso buffet ou peça pelo iFood.',
+  path = Astro.url.pathname,
+} = Astro.props;
+
+// URLs absolutas só existem com domínio (Netlify `URL` ou SITE_URL); sem ele, omitimos em vez de inventar um endereço.
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : undefined);
+const canonical = abs(path);
+const ogImage = abs('/og-image.png');
+const sameAs = [business.linktreeUrl, business.ifoodUrl, business.instagramUrl].filter(Boolean);
+
+// JSON-LD: somente dados confirmados (sem horários, preços, notas ou avaliações inventados)
+const restaurant: Record<string, unknown> = {
+  '@type': ['Restaurant', 'LocalBusiness'],
+  ...(canonical && { '@id': `${canonical}#restaurant` }),
+  name: business.name,
+  description,
+  inLanguage: 'pt-BR',
+  servesCuisine: ['Brasileira', 'Mineira', 'Comida caseira'],
+  telephone: `+${business.whatsappNumber}`,
+  address: { '@type': 'PostalAddress', streetAddress: business.address, addressLocality: business.city, addressRegion: business.state, postalCode: business.postalCode, addressCountry: 'BR' },
+  areaServed: { '@type': 'City', name: business.city },
+  hasMap: mapsLink,
+  acceptsReservations: true,
+  paymentAccepted: 'Cartão de crédito, cartão de débito, vale-refeição',
+  sameAs,
+  potentialAction: { '@type': 'OrderAction', target: { '@type': 'EntryPoint', urlTemplate: business.ifoodUrl, actionPlatform: 'https://schema.org/DesktopWebPlatform' }, deliveryMethod: 'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet' },
+};
+if (canonical) restaurant.url = canonical;
+if (ogImage) restaurant.image = ogImage;
+if (business.openingHours) restaurant.openingHoursSpecification = business.openingHours.filter((h) => !h.closed).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.dayOfWeek, opens: h.opens, closes: h.closes }));
+const ld = { '@context': 'https://schema.org', '@graph': [restaurant] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#F3EBDD" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={fraunces} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={dmsans} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && (<>
+      <meta property="og:image" content={ogImage} />
+      <meta property="og:image:alt" content="Prosa Lourdes — comida de casa, tempero de Minas e uma boa prosa." />
+      <meta name="twitter:image" content={ogImage} />
+    </>)}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () { var h = document.documentElement; if (!h.classList.contains('anim-ready')) h.classList.add('no-anim'); }, 2500);
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/navigation';
+      import '../scripts/animations';
+      import '../scripts/gallery';
+    </script>
+  </body>
+</html>

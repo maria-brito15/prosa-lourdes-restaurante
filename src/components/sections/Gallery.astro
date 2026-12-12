@@ -1,0 +1,75 @@
+---
+import { Expand, X, ChevronLeft, ChevronRight } from '@lucide/astro';
+import Photo from '../ui/Photo.astro';
+import { gallery, galleryCategories } from '../../data/gallery';
+import { findImage } from '../../utils/images';
+import { socialUrl, socialLabel } from '../../config/business';
+
+const withState = await Promise.all(gallery.map(async (g) => ({ ...g, real: !!(await findImage(g.file)) })));
+const anyReal = withState.some((g) => g.real);
+// Com ao menos uma foto real publicada, placeholders saem do ar.
+const items = anyReal ? withState.filter((g) => g.real) : withState;
+const cats = galleryCategories.filter((c) => items.some((i) => i.category === c.id));
+const tones = ['terracotta', 'olive', 'mustard', 'coffee', 'cream'] as const;
+const span: Record<string, string> = { feature: 'col-span-2 row-span-2', tall: 'row-span-2', wide: 'col-span-2', square: '' };
+---
+<section id="galeria" class="block overflow-hidden" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="sec-num" data-fade>04 · Galeria</p>
+        <h2 id="gal-title" class="h2 mt-6" data-split>Dá vontade de <em>almoçar.</em></h2>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar fotografias" data-fade>
+        <button type="button" data-filter="todos" aria-pressed="true" class="chip">Todas</button>
+        {cats.map((c) => <button type="button" data-filter={c.id} aria-pressed="false" class="chip">{c.label}</button>)}
+      </div>
+    </div>
+
+    <ul id="gallery-grid" class="mt-12 grid grid-flow-dense auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:grid-cols-4 md:gap-4 lg:auto-rows-[14rem]">
+      {items.map((g, i) => (
+        <li data-item data-cat={g.category} class:list={['relative', span[g.size]]}>
+          {g.real ? (
+            <button type="button" data-open class="group relative block h-full w-full overflow-hidden rounded-2xl text-left" aria-label={`Ampliar: ${g.alt}`}>
+              <Photo file={g.file} alt={g.alt} label={g.label} sizes={g.size === 'feature' || g.size === 'wide' ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw'} class="h-full w-full" />
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[rgb(51_42_34/.7)] to-transparent p-3 pt-10 text-sm text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">{g.label}<Expand size={16} aria-hidden="true" /></span>
+            </button>
+          ) : (
+            <Photo file={g.file} alt={g.alt} label={g.label} tone={tones[i % tones.length]} class="h-full w-full rounded-2xl" />
+          )}
+        </li>
+      ))}
+    </ul>
+    <p id="gallery-empty" hidden class="mt-8 text-[var(--text-soft)]">Nenhuma foto nesta categoria ainda.</p>
+    <p class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--text-soft)]" data-fade>Mais bastidores, preparações e novidades por lá: <a class="arrow-link" href={socialUrl} target="_blank" rel="noopener noreferrer">Ver no {socialLabel}</a></p>
+  </div>
+
+  <dialog id="lightbox" aria-label="Visualizador de fotografias" class="lb">
+    <div class="lb-inner">
+      <div data-lb-stage class="lb-stage"></div>
+      <p class="lb-count" data-lb-count aria-live="polite"></p>
+      <button type="button" data-lb-close class="lb-btn lb-close" aria-label="Fechar"><X size={22} aria-hidden="true" /></button>
+      <button type="button" data-lb-prev class="lb-btn lb-prev" aria-label="Foto anterior"><ChevronLeft size={24} aria-hidden="true" /></button>
+      <button type="button" data-lb-next class="lb-btn lb-next" aria-label="Próxima foto"><ChevronRight size={24} aria-hidden="true" /></button>
+    </div>
+  </dialog>
+</section>
+<style is:global>
+  .chip { min-height: 2.75rem; padding: .4rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .95rem; font-weight: 500; background: transparent; cursor: pointer; transition: all .3s var(--ease); }
+  .chip:hover { border-color: var(--color-coffee); }
+  .chip[aria-pressed='true'] { background: var(--color-coffee); color: var(--color-cream); border-color: var(--color-coffee); }
+  [data-item][hidden] { display: none; }
+  .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(30 24 19 / .96); color: #fff; }
+  .lb::backdrop { background: transparent; }
+  .lb-inner { position: relative; width: 100%; height: 100%; display: grid; place-items: center; padding: 4.5rem 1rem 3.5rem; }
+  .lb-stage { width: min(92vw, 1400px); height: 100%; display: grid; place-items: center; }
+  .lb-stage .photo { max-width: 100%; max-height: 100%; width: 100%; height: 100%; background: transparent; }
+  .lb-stage .photo img { object-fit: contain; }
+  .lb-stage .zoom { transform: none !important; }
+  .lb-stage { min-height: 0; }
+  .lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; font-size: .85rem; letter-spacing: .1em; opacity: .8; }
+  .lb-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: rgb(255 255 255 / .12); color: #fff; border: 0; cursor: pointer; transition: background .3s; }
+  .lb-btn:hover { background: rgb(255 255 255 / .25); }
+  .lb-close { top: 1rem; right: 1rem; } .lb-prev { left: .75rem; top: 50%; } .lb-next { right: .75rem; top: 50%; }
+  .lb :focus-visible { outline-color: var(--color-mustard); }
+</style>

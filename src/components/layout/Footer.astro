@@ -1,0 +1,31 @@
+---
+import Logo from '../ui/Logo.astro';
+import { business, fullAddress, mapsLink, whatsappUrl, messages, socialUrl, socialLabel, hoursNote, telUrl } from '../../config/business';
+---
+<footer class="on-dark pt-16 pb-28 md:pb-12">
+  <div class="wrap">
+    <div class="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div>
+        <Logo class="text-[var(--text-on-dark)]" />
+        <p class="mt-6 max-w-sm font-display text-2xl italic leading-snug text-[var(--text-soft-on-dark)]">Comida de casa, tempero de Minas e uma boa prosa.</p>
+      </div>
+      <div>
+        <h2 class="label !font-sans !text-[.78rem] text-[var(--accent)]">Visite</h2>
+        <address class="mt-4 not-italic text-[var(--text-soft-on-dark)]">{business.address}<br />{business.neighborhood}, {business.city} - {business.state}<br />CEP {business.postalCode}</address>
+        <p class="mt-3 max-w-xs text-[.95rem] text-[var(--text-soft-on-dark)]">{business.openingHours ? business.openingHours.map((h) => `${h.days}: ${h.hours}`).join(' · ') : hoursNote}</p>
+        <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="arrow-link mt-3">Abrir no Google Maps</a>
+      </div>
+      <div>
+        <h2 class="label !font-sans !text-[.78rem] text-[var(--accent)]">Fale com a gente</h2>
+        <ul class="mt-4 space-y-1 text-[var(--text-soft-on-dark)]">
+          <li><a class="inline-flex min-h-11 items-center hover:text-white" href={whatsappUrl(messages.general)} target="_blank" rel="noopener noreferrer">WhatsApp · {business.phoneDisplay}</a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-white" href={telUrl}>Ligar</a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-white" href={business.ifoodUrl} target="_blank" rel="noopener noreferrer">Pedir pelo iFood</a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-white" href={socialUrl} target="_blank" rel="noopener noreferrer">{socialLabel}</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="rule mt-14" />
+    <p class="mt-6 text-sm text-[var(--text-soft-on-dark)]">© {new Date().getFullYear()} Prosa Lourdes · {fullAddress}</p>
+  </div>
+</footer>

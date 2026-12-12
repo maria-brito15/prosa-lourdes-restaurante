@@ -1,0 +1,14 @@
+---
+import { Navigation } from '@lucide/astro';
+import { business, mapsLink } from '../../config/business';
+---
+<div data-bar data-visible="false" class="mobile-bar fixed inset-x-0 bottom-0 z-40 md:hidden px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-2">
+  <div class="mx-auto flex max-w-md gap-2 rounded-full bg-[var(--color-coffee)] p-1.5 shadow-[0_10px_30px_rgb(51_42_34/.35)]">
+    <a href={mapsLink} target="_blank" rel="noopener noreferrer" class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full text-[.95rem] font-semibold text-[#F7F1E4] no-underline"><Navigation size={17} aria-hidden="true" />Como chegar</a>
+    <a href={business.ifoodUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-12 flex-1 items-center justify-center rounded-full bg-[var(--color-mustard)] text-[.95rem] font-semibold text-[var(--color-coffee)] no-underline">Pedir pelo iFood</a>
+  </div>
+</div>
+<style is:global>
+  .mobile-bar { transform: translateY(120%); transition: transform .5s var(--ease); }
+  .mobile-bar[data-visible='true'] { transform: none; }
+</style>

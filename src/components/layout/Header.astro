@@ -1,0 +1,57 @@
+---
+import { Menu, X, MessageCircle } from '@lucide/astro';
+import Logo from '../ui/Logo.astro';
+import { business, whatsappUrl, messages } from '../../config/business';
+
+const links = [
+  { id: 'inicio', label: 'Início' },
+  { id: 'o-prosa', label: 'O Prosa' },
+  { id: 'buffet', label: 'Nosso buffet' },
+  { id: 'cardapio', label: 'Cardápio' },
+  { id: 'galeria', label: 'Galeria' },
+  { id: 'onde-estamos', label: 'Onde estamos' },
+];
+const wa = whatsappUrl(messages.reservations);
+---
+<header id="site-header" data-state="top" class="fixed inset-x-0 top-0 z-50 transition-[background,box-shadow,padding] duration-500">
+  <div class="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
+    <a href="#inicio" aria-label="Prosa Lourdes — início" class="text-[var(--color-coffee)]"><Logo /></a>
+    <nav aria-label="Principal" class="hidden items-center gap-7 lg:flex">
+      {links.map((l) => <a href={`#${l.id}`} data-nav={l.id} class="nav-link">{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href={wa} target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-2 px-3 min-h-11 text-[.95rem] font-semibold nav-link" aria-label="Reservas pelo WhatsApp (abre em nova aba)">
+        <MessageCircle size={17} aria-hidden="true" /> Reservas
+      </a>
+      <a href={business.ifoodUrl} target="_blank" rel="noopener noreferrer" class="btn btn-sm hidden sm:inline-flex">Pedir pelo iFood</a>
+      <button id="menu-toggle" type="button" class="lg:hidden grid h-11 w-11 place-items-center rounded-full border border-current" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+        <Menu size={20} class="icon-open" aria-hidden="true" /><X size={20} class="icon-close" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" hidden class="lg:hidden on-dark absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto">
+    <nav aria-label="Menu móvel" class="wrap flex flex-col py-8">
+      {links.map((l, i) => (
+        <a href={`#${l.id}`} class="m-link flex items-baseline gap-4 border-b border-[var(--line-on-dark)] py-4 font-display text-[2rem] min-h-14" style={`--i:${i}`}>
+          <span class="label !text-[.7rem] text-[var(--accent)]">0{i + 1}</span>{l.label}
+        </a>
+      ))}
+      <div class="mt-8 flex flex-col gap-3">
+        <a href={business.ifoodUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gold">Pedir pelo iFood</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="btn btn-line"><MessageCircle size={18} aria-hidden="true" /> Reservas e eventos</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<style is:global>
+  #site-header[data-state='scrolled'], #site-header[data-menu='open'] { background: rgb(243 235 221 / .92); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+  #site-header[data-menu='open'] { background: var(--color-cream); }
+  #site-header { color: var(--color-coffee); }
+  .nav-link { position: relative; font-size: .95rem; font-weight: 500; text-decoration: none; padding-block: .6rem; color: inherit; }
+  nav .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: .25rem; height: 1.5px; background: var(--accent-ink); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+  nav .nav-link:hover::after, nav .nav-link[aria-current='true']::after { transform: scaleX(1); }
+  #site-header .icon-close { display: none; } #site-header[data-menu='open'] .icon-close { display: block; } #site-header[data-menu='open'] .icon-open { display: none; }
+  #mobile-menu .m-link { text-decoration: none; opacity: 0; transform: translateY(14px); animation: mIn .6s var(--ease) forwards; animation-delay: calc(var(--i) * 55ms + 80ms); }
+  @keyframes mIn { to { opacity: 1; transform: none; } }
+  #mobile-menu[hidden] { display: none; }
+</style>

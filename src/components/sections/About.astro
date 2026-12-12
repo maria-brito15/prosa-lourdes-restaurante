@@ -1,0 +1,30 @@
+---
+import Photo from '../ui/Photo.astro';
+import { slots } from '../../data/images';
+import { team } from '../../data/team';
+---
+<section id="o-prosa" class="block" aria-labelledby="about-title">
+  <div class="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="relative lg:col-span-6">
+      <div data-mask><Photo file={slots.ambiente.file} alt={slots.ambiente.alt} label={slots.ambiente.label} tone="cream" sizes="(min-width:1024px) 45vw, 90vw" class="aspect-[5/6] w-[82%] rounded-t-[999px] rounded-b-2xl" /></div>
+      <div class="absolute -bottom-10 right-0 w-[50%] drift" style="--r:3deg" data-fade>
+        <Photo file={slots.cozinha.file} alt={slots.cozinha.alt} label={slots.cozinha.label} tone="mustard" sizes="300px" widths={[320, 600]} class="aspect-square rounded-2xl border-[6px] border-[var(--color-cream)] shadow-xl" />
+      </div>
+    </div>
+    <div class="lg:col-span-6 lg:pl-8">
+      <p class="sec-num" data-fade>01 · O Prosa</p>
+      <h2 id="about-title" class="h2 mt-6" data-split>Tem comida que alimenta. E tem comida que <em>abraça.</em></h2>
+      <div class="mt-8 space-y-5 text-lg text-[var(--text-soft)]" data-fade>
+        <p>No Prosa, acreditamos que uma boa refeição vai muito além do prato. Está no cuidado com o preparo, no carinho de quem cozinha e naquele sabor que faz a gente se sentir em casa.</p>
+        <p>Queremos que cada visita seja um convite para comer bem, compartilhar momentos e prosear.</p>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-2" data-fade>
+        {['Comida caseira', 'Tempero mineiro', 'Acolhimento'].map((t) => <li class="rounded-full border border-[var(--line)] px-4 py-1.5 text-sm font-medium">{t}</li>)}
+      </ul>
+      <div class="mt-10 flex items-center gap-4 border-t border-[var(--line)] pt-6" data-fade>
+        <Photo file={team[0]?.file ?? slots.proprietaria.file} alt={slots.proprietaria.alt} label={slots.proprietaria.label} tone="olive" sizes="96px" widths={[96, 192]} class="blob h-20 w-20 shrink-0" />
+        <p class="max-w-sm text-sm text-[var(--text-soft)]">Aqui entrará a história real do Prosa e de quem cozinha. Enquanto isso, o convite é simples: venha comer com a gente.</p>
+      </div>
+    </div>
+  </div>
+</section>

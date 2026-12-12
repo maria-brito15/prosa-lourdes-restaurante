@@ -1,0 +1,33 @@
+---
+import { testimonials } from '../../data/testimonials';
+import { business } from '../../config/business';
+const [lead, ...rest] = testimonials;
+---
+<section id="depoimentos" class="block" aria-labelledby="dep-title">
+  <div class="wrap">
+    <p class="sec-num" data-fade>06 · Quem já veio</p>
+    <h2 id="dep-title" class="h2 mt-6 max-w-3xl" data-split>O que dizem à <em>mesa.</em></h2>
+    {lead && (
+      <div class="mt-14 grid gap-12 lg:grid-cols-12">
+        <figure class="lg:col-span-7" data-fade>
+          <span class="font-display text-8xl leading-none text-[var(--color-terracotta)]" aria-hidden="true">“</span>
+          <blockquote class="-mt-6 font-display text-3xl leading-[1.15] md:text-5xl"><p>{lead.quote}</p></blockquote>
+          <figcaption class="label mt-6 text-[var(--text-soft)]">{lead.author} · {lead.source}</figcaption>
+        </figure>
+        <ul class="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-5">
+          {rest.map((t) => (
+            <li class="py-6" data-fade>
+              <blockquote class="font-display text-2xl italic leading-snug"><p>“{t.quote}”</p></blockquote>
+              <p class="label mt-3 !text-[.68rem] text-[var(--text-soft)]">{t.author} · {t.source}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div class="mt-12 flex flex-wrap items-center gap-4" data-fade>
+      {business.reviewsUrl
+        ? <a class="btn btn-line" href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">Ver avaliações públicas</a>
+        : <p class="text-sm text-[var(--text-soft)]">Trechos de avaliações públicas de clientes.</p>}
+    </div>
+  </div>
+</section>

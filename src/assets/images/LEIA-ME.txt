@@ -1,0 +1,3 @@
+Coloque aqui as fotografias reais do Prosa (JPG/PNG/WebP, lado maior >= 2000px).
+O nome do arquivo deve coincidir com o informado em src/data/*.ts e src/data/images.ts.
+Enquanto o arquivo não existir, o site exibe um placeholder da marca.

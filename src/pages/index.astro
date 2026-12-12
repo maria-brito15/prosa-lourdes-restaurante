@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import MobileBar from '../components/layout/MobileBar.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import About from '../components/sections/About.astro';
+import Buffet from '../components/sections/Buffet.astro';
+import Menu from '../components/sections/Menu.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Delivery from '../components/sections/Delivery.astro';
+import Reservations from '../components/sections/Reservations.astro';
+import Location from '../components/sections/Location.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+---
+<BaseLayout>
+  <Header />
+  <main id="conteudo">
+    <Hero />
+    <Marquee />
+    <About />
+    <Buffet />
+    <Menu />
+    <Gallery />
+    <Philosophy />
+    <Testimonials />
+    <Delivery />
+    <Reservations />
+    <Location />
+    <FinalCta />
+  </main>
+  <Footer />
+  <MobileBar />
+</BaseLayout>

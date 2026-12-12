@@ -1,0 +1,57 @@
+---
+import Photo from '../ui/Photo.astro';
+import { menuCategories, menuItems, dailyMenu, dailyMenuNotice } from '../../data/menu';
+import { slots } from '../../data/images';
+import { whatsappUrl, messages } from '../../config/business';
+
+const catImage: Record<string, keyof typeof slots> = { quentes: 'quentes', carnes: 'carnes', saladas: 'saladas', acompanhamentos: 'acompanhamentos' };
+const tones = ['terracotta', 'olive', 'mustard', 'coffee'] as const;
+const featured = menuItems.find((i) => i.featured && i.availability !== 'no');
+const others = (cat: string) => menuItems.filter((i) => i.category === cat && !i.featured && i.availability !== 'no');
+---
+<section id="cardapio" class="block on-alt" aria-labelledby="menu-title">
+  <div class="wrap">
+    <p class="sec-num" data-fade>03 · Cardápio</p>
+    <h2 id="menu-title" class="h2 mt-6 max-w-3xl" data-split>Do nosso fogão para a sua <em>mesa.</em></h2>
+
+    {featured && (
+      <article class="mt-14 grid overflow-hidden rounded-3xl bg-[var(--color-cream)] md:grid-cols-2" data-fade>
+        <Photo file={featured.image} alt={`${featured.name} do Prosa Lourdes`} label={featured.name} tone="terracotta" sizes="(min-width:768px) 45vw, 95vw" class="aspect-[4/3] md:aspect-auto md:min-h-[24rem]" />
+        <div class="flex flex-col justify-center p-8 md:p-12">
+          <p class="label text-[var(--accent-ink)]">Especialidade da casa</p>
+          <h3 class="mt-4 font-display text-4xl md:text-5xl">{featured.name}</h3>
+          {featured.description && <p class="mt-4 text-lg text-[var(--text-soft)]">{featured.description}</p>}
+          {featured.price && <p class="mt-3 font-display text-2xl">{featured.price}</p>}
+          {featured.availability === 'confirm' && (
+            <p class="mt-6 text-sm text-[var(--text-soft)]">Preparação lembrada pelos clientes. Para saber se está no buffet hoje, consulte a equipe.</p>
+          )}
+          <a href={whatsappUrl(messages.menu)} target="_blank" rel="noopener noreferrer" class="arrow-link mt-5 self-start">Consultar disponibilidade</a>
+        </div>
+      </article>
+    )}
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {menuCategories.map((c, i) => (
+        <article data-fade>
+          <Photo file={slots[catImage[c.id]].file} alt={slots[catImage[c.id]].alt} label={c.placeholder} tone={tones[i]} sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 90vw" class="aspect-[4/5] w-full rounded-2xl" />
+          <h3 class="mt-4 font-display text-2xl">{c.label}</h3>
+          <p class="mt-1 text-[.95rem] text-[var(--text-soft)]">{c.text}</p>
+          {others(c.id).length > 0 && (
+            <ul class="mt-3 space-y-1 border-t border-[var(--line)] pt-3 text-[.95rem]">
+              {others(c.id).map((it) => <li class="flex justify-between gap-3"><span>{it.name}</span>{it.price && <span class="font-semibold">{it.price}</span>}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <aside class="mt-12 flex flex-col gap-3 border-t border-[var(--line)] pt-8 md:flex-row md:items-center md:justify-between" aria-label="Cardápio do dia">
+      {dailyMenu ? (
+        <div><h3 class="font-display text-2xl">Hoje no buffet</h3><ul class="mt-2 flex flex-wrap gap-2">{dailyMenu.items.map((d) => <li class="rounded-full border border-[var(--line)] px-3 py-1 text-sm">{d}</li>)}</ul></div>
+      ) : (
+        <p class="max-w-2xl font-display text-xl italic text-[var(--text-soft)]">{dailyMenuNotice}</p>
+      )}
+      <a href={whatsappUrl(messages.menu)} target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm shrink-0">Perguntar pelo WhatsApp</a>
+    </aside>
+  </div>
+</section>
