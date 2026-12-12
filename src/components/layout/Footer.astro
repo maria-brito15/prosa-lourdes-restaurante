@@ -19,7 +19,7 @@ import { business, fullAddress, mapsLink, whatsappUrl, messages, socialUrl, soci
         <h2 class="label !font-sans !text-[.78rem] text-[var(--accent)]">Fale com a gente</h2>
         <ul class="mt-4 space-y-1 text-[var(--text-soft-on-dark)]">
           <li><a class="inline-flex min-h-11 items-center hover:text-white" href={whatsappUrl(messages.general)} target="_blank" rel="noopener noreferrer">WhatsApp · {business.phoneDisplay}</a></li>
-          <li><a class="inline-flex min-h-11 items-center hover:text-white" href={telUrl}>Ligar</a></li>
+          <li><a class="inline-flex min-h-11 min-w-11 items-center hover:text-white" href={telUrl}>Ligar</a></li>
           <li><a class="inline-flex min-h-11 items-center hover:text-white" href={business.ifoodUrl} target="_blank" rel="noopener noreferrer">Pedir pelo iFood</a></li>
           <li><a class="inline-flex min-h-11 items-center hover:text-white" href={socialUrl} target="_blank" rel="noopener noreferrer">{socialLabel}</a></li>
         </ul>

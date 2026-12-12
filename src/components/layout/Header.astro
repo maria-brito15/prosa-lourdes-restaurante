@@ -33,7 +33,7 @@ const wa = whatsappUrl(messages.reservations);
     <nav aria-label="Menu móvel" class="wrap flex flex-col py-8">
       {links.map((l, i) => (
         <a href={`#${l.id}`} class="m-link flex items-baseline gap-4 border-b border-[var(--line-on-dark)] py-4 font-display text-[2rem] min-h-14" style={`--i:${i}`}>
-          <span class="label !text-[.7rem] text-[var(--accent)]">0{i + 1}</span>{l.label}
+          <span class="label !text-[.75rem] text-[var(--accent)]">0{i + 1}</span>{l.label}
         </a>
       ))}
       <div class="mt-8 flex flex-col gap-3">

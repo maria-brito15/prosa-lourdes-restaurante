@@ -20,7 +20,7 @@ const span: Record<string, string> = { feature: 'col-span-2 row-span-2', tall: '
         <p class="sec-num" data-fade>04 · Galeria</p>
         <h2 id="gal-title" class="h2 mt-6" data-split>Dá vontade de <em>almoçar.</em></h2>
       </div>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar fotografias" data-fade>
+      <div class="-mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0" role="group" aria-label="Filtrar fotografias" data-fade>
         <button type="button" data-filter="todos" aria-pressed="true" class="chip">Todas</button>
         {cats.map((c) => <button type="button" data-filter={c.id} aria-pressed="false" class="chip">{c.label}</button>)}
       </div>
@@ -55,7 +55,7 @@ const span: Record<string, string> = { feature: 'col-span-2 row-span-2', tall: '
   </dialog>
 </section>
 <style is:global>
-  .chip { min-height: 2.75rem; padding: .4rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .95rem; font-weight: 500; background: transparent; cursor: pointer; transition: all .3s var(--ease); }
+  .chip { flex: none; white-space: nowrap; min-height: 2.75rem; padding: .4rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px; font-size: .95rem; font-weight: 500; background: transparent; cursor: pointer; transition: all .3s var(--ease); }
   .chip:hover { border-color: var(--color-coffee); }
   .chip[aria-pressed='true'] { background: var(--color-coffee); color: var(--color-cream); border-color: var(--color-coffee); }
   [data-item][hidden] { display: none; }
