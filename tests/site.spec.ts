@@ -47,12 +47,15 @@ test('links comerciais corretos', async ({ page }) => {
   await expect(page.locator('a[href*="google.com/maps/search"]').first()).toBeAttached();
 });
 
-test('não inventa dados: sem preços nem estrelas; horários do perfil', async ({ page }) => {
+test('não inventa dados: sem preços; horários do perfil; estrelas só nos depoimentos', async ({ page }) => {
   await page.goto('/');
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/R\$\s*\d/);
   expect(text).toContain('11h às 15h');
   expect(text).not.toMatch(/★|⭐|\b5,0\b/);
+  const quotes = await page.locator('#depoimentos blockquote').count();
+  await expect(page.locator('#depoimentos [aria-label="5 de 5 estrelas"]')).toHaveCount(quotes);
+  await expect(page.locator('main [aria-label="5 de 5 estrelas"]')).toHaveCount(quotes);
 });
 
 test('menu mobile abre, navega e fecha', async ({ page }) => {
