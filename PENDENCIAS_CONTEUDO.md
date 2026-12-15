@@ -15,9 +15,8 @@ A captura de tela do Instagram **não** foi usada como imagem: precisamos dos ar
 | Cozinha | O Prosa | `cozinha.jpg` | quadrada |
 | Proprietária (se autorizada) | O Prosa | `proprietaria.jpg` ou `src/data/team.ts` | quadrada, rosto centralizado |
 | Equipe (se autorizada) | Galeria | `src/data/gallery.ts` | qualquer |
-| Buffet panorâmico | Buffet | `buffet-panoramico.jpg` | horizontal 16:9 |
-| Saladas | Buffet / Cardápio | `saladas.jpg` | horizontal 4:3 e vertical 4:5 |
-| Carnes | Buffet / Cardápio | `carnes.jpg` | horizontal 4:3 e vertical 4:5 |
+| Saladas | Cardápio | `saladas.jpg` | horizontal 4:3 e vertical 4:5 |
+| Carnes | Cardápio | `carnes.jpg` | horizontal 4:3 e vertical 4:5 |
 | Pratos quentes | Cardápio | `pratos-quentes.jpg` | vertical 4:5 |
 | Acompanhamentos | Cardápio | `acompanhamentos.jpg` | vertical 4:5 |
 | Carne de lata | Cardápio (destaque) | `carne-de-lata.jpg` (`src/data/menu.ts`) | horizontal 4:3 |
@@ -49,7 +48,7 @@ Ao publicar a primeira foto real da galeria, os placeholders da galeria deixam d
 
 ## Depoimentos (`src/data/testimonials.ts`)
 
-- Cinco trechos literais de avaliações públicas do Google, com nome + inicial. Confirmar que a administração aceita a exibição; nenhuma nota/estrela é mostrada.
+- Cinco trechos literais de avaliações públicas do Google, com nome + inicial. Confirmar que a administração aceita a exibição. Cada trecho aparece com 5 estrelas: confirmar que as avaliações de origem são nota 5.
 - Informado como ainda não publicado: preço por pessoa "R$ 20–40" (estimativa do Google), "passar o bife na hora", estacionamento e horário relatados por clientes — só entram com confirmação da casa.
 - Pendente: link das avaliações (`reviewsUrl`) e nome da proprietária (um cliente cita "Luiza"; só publicar com autorização).
 

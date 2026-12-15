@@ -2,7 +2,7 @@ import type { Testimonial } from '../types/business';
 
 /**
  * Trechos literais de avaliações públicas do Google, atribuídos por nome + inicial do sobrenome.
- * Sem notas ou contagem de estrelas. `verified: true` = conferido contra o texto original.
+ * Exibidos com 5 estrelas (confirmar que as avaliações de origem são nota 5). `verified: true` = conferido contra o texto original.
  * Antes de publicar, a administração deve confirmar que aceita a exibição (ver PENDENCIAS_CONTEUDO.md).
  */
 const g = 'Avaliação no Google';

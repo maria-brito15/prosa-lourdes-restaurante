@@ -34,7 +34,7 @@ const io = new IntersectionObserver((entries) => {
     links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === id)));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['inicio', 'o-prosa', 'buffet', 'cardapio', 'filosofia', 'depoimentos', 'delivery', 'reservas', 'onde-estamos', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+['inicio', 'o-prosa', 'delivery', 'reservas', 'cardapio', 'filosofia', 'depoimentos', 'onde-estamos', 'final'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 
 // Barra inferior (mobile): aparece após o hero; some no CTA final para não duplicar botões
 const bar = document.querySelector<HTMLElement>('[data-bar]');

@@ -1,27 +1,27 @@
 ---
 const pillars = [
-  { n: '01', t: 'Tempero de casa', d: 'Caldos próprios, tempero caseiro e o sabor que a gente reconhece de olhos fechados.' },
-  { n: '02', t: 'Carinho em cada preparo', d: 'Cozinhar é um jeito de abraçar. Cada preparação sai do fogão com a atenção de quem espera visita.' },
-  { n: '03', t: 'Uma boa prosa', d: 'A mesa é o melhor lugar para conversar. Aqui sempre cabe mais uma cadeira e mais um assunto.' },
+  { n: '01', t: 'Tempero de casa', d: 'Caldos próprios e o sabor que a gente reconhece de olhos fechados.' },
+  { n: '02', t: 'Carinho em cada preparo', d: 'Cada preparação sai do fogão com a atenção de quem espera visita.' },
+  { n: '03', t: 'Uma boa prosa', d: 'Aqui sempre cabe mais uma cadeira e mais um assunto.' },
 ];
 ---
-<section id="filosofia" class="block on-terracotta overflow-hidden" aria-labelledby="phil-title">
-  <div class="absolute -right-24 top-10 font-display text-[22rem] italic leading-none opacity-[.07] select-none" aria-hidden="true">&amp;</div>
-  <div class="wrap relative">
-    <p class="sec-num" data-fade>04 · O que a gente acredita</p>
-    <h2 id="phil-title" class="h2 mt-6 max-w-4xl" data-split>Três ingredientes que não saem do <em>cardápio.</em></h2>
-    <ol class="mt-16 grid gap-px bg-[var(--line-on-dark)] lg:grid-cols-3">
+<section id="filosofia" class="on-terracotta overflow-hidden py-14 md:py-20" aria-labelledby="phil-title">
+  <div class="wrap">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="sec-num" data-fade>05 · O que a gente acredita</p>
+        <h2 id="phil-title" class="h2 mt-5 !text-[clamp(2rem,4.5vw,3.2rem)] !leading-[1.02]" data-split>Três ingredientes que não saem do <em>cardápio.</em></h2>
+      </div>
+      <blockquote class="font-display text-xl italic leading-snug text-[#F6E7D6] lg:col-span-5" data-fade><p>“O melhor tempero é alho, sal e uma grande porção de amor e dedicação.”</p><footer class="label mt-3 !text-[.72rem] not-italic text-[var(--color-mustard)]">Da proprietária</footer></blockquote>
+    </div>
+    <ol class="mt-10 grid gap-6 sm:grid-cols-3">
       {pillars.map((p) => (
-        <li class="bg-[var(--color-terracotta-deep)] py-10 lg:px-8 lg:first:pl-0 lg:last:pr-0" data-fade>
-          <span class="font-display text-6xl italic text-[var(--color-mustard)]">{p.n}</span>
-          <h3 class="mt-6 font-display text-3xl md:text-4xl">{p.t}</h3>
-          <p class="mt-4 max-w-sm text-[1.05rem] leading-relaxed text-[#F6E7D6]">{p.d}</p>
+        <li class="border-t border-[var(--line-on-dark)] pt-5" data-fade>
+          <span class="font-display text-3xl italic text-[var(--color-mustard)]">{p.n}</span>
+          <h3 class="mt-2 font-display text-2xl">{p.t}</h3>
+          <p class="mt-2 text-[1rem] leading-relaxed text-[#F6E7D6]">{p.d}</p>
         </li>
       ))}
     </ol>
-    <figure class="mt-14 max-w-3xl" data-fade>
-      <blockquote class="font-display text-2xl italic leading-snug md:text-4xl"><p>“O melhor tempero é alho, sal e uma grande porção de amor e dedicação.”</p></blockquote>
-      <figcaption class="label mt-4 !text-[.75rem] text-[var(--color-mustard)]">Da proprietária, em resposta a um cliente</figcaption>
-    </figure>
   </div>
 </section>
