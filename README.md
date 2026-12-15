@@ -1,8 +1,8 @@
-# prosa-lourdes-restaurante
+# Prosa Lourdes Restaurante
+
+**Português** · [English](README.en.md)
 
 One-page estática, mobile first, para um restaurante de comida caseira mineira em Lourdes, Belo Horizonte. Foi construída com Astro 7, TypeScript strict e Tailwind CSS 4, com integração de iFood, WhatsApp e Google Maps e deploy no Netlify.
-
-**Produção:** https://prosalourdesrestaurante.netlify.app/
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -10,11 +10,14 @@ One-page estática, mobile first, para um restaurante de comida caseira mineira 
 ![Playwright](https://img.shields.io/badge/tests-Playwright_+_axe--core-2EAD33?logo=playwright&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=nodedotjs&logoColor=white)
 
+**Demo:** https://prosalourdesrestaurante.netlify.app/
+
 ## Sumário
 
-- [Stack](#stack)
-- [Começando](#começando)
-- [Arquitetura](#arquitetura)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura-do-projeto)
 - [Decisões de implementação](#decisões-de-implementação)
 - [Imagens](#imagens)
 - [SEO e metadados](#seo-e-metadados)
@@ -22,7 +25,15 @@ One-page estática, mobile first, para um restaurante de comida caseira mineira 
 - [Testes](#testes)
 - [Deploy](#deploy)
 
-## Stack
+## Funcionalidades
+
+- Cardápio por categorias e galeria com filtro e lightbox
+- Pedidos pelo iFood e reservas pelo WhatsApp
+- Mapa, endereço e horários de funcionamento
+- Depoimentos de avaliações públicas
+- Barra de atalhos no celular
+
+## Tecnologias
 
 | Camada | Escolha |
 |---|---|
@@ -37,9 +48,11 @@ One-page estática, mobile first, para um restaurante de comida caseira mineira 
 | Testes | Playwright (e2e) e `@axe-core/playwright` (WCAG A/AA) |
 | Hospedagem | Netlify, com headers de segurança e de cache em `netlify.toml` |
 
-## Começando
+## Como executar
 
 ```bash
+git clone https://github.com/maria-brito15/prosa-lourdes-restaurante.git
+cd prosa-lourdes-restaurante
 npm install          # Node ≥ 22.12
 npm run dev          # http://localhost:4321
 npm run check        # astro check (tipos + diagnósticos)
@@ -50,7 +63,7 @@ npm run test:e2e     # build + Playwright + axe
 
 Na primeira execução dos testes: `npx playwright install chromium`.
 
-## Arquitetura
+## Estrutura do projeto
 
 ```
 src/
@@ -122,4 +135,4 @@ Netlify, com build `npm run build`, pasta `dist/` e Node 24 (veja `netlify.toml`
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/) · pbrito.duda@gmail.com
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
