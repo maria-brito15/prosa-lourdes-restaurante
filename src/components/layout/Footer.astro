@@ -1,6 +1,13 @@
 ---
+import { Mail, ArrowUpRight } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import { business, fullAddress, mapsLink, whatsappUrl, messages, socialUrl, socialLabel, hoursNote, telUrl } from '../../config/business';
+// Crédito de quem desenvolveu o site
+const dev = {
+  email: 'pbrito.duda@gmail.com',
+  portfolio: 'https://mariabdev.netlify.app/',
+  mailto: 'mailto:pbrito.duda@gmail.com?subject=' + encodeURIComponent('Quero um site para o meu negócio') + '&body=' + encodeURIComponent('Oi, Maria! Vi o site do Prosa Lourdes e quero um site assim. Meu negócio é: '),
+};
 ---
 <footer class="on-dark pt-16 pb-28 md:pb-12">
   <div class="wrap">
@@ -26,9 +33,35 @@ import { business, fullAddress, mapsLink, whatsappUrl, messages, socialUrl, soci
       </div>
     </div>
     <hr class="rule mt-14" />
+    <aside class="dev" aria-labelledby="dev-title">
+      <div class="dev__txt">
+        <p class="dev__kicker">Site feito por <a href={dev.portfolio} target="_blank" rel="noopener noreferrer">Maria Brito</a></p>
+        <h2 id="dev-title" class="dev__title">Quer um site assim para o seu negócio?</h2>
+        <p class="dev__lead">Sites sob medida, rápidos e pensados primeiro para o celular, com WhatsApp integrado e prontos para aparecer no Google.</p>
+      </div>
+      <div class="dev__cta">
+        <a class="btn" href={dev.mailto}><Mail size={20} stroke-width={2.2} aria-hidden="true" /> Pedir orçamento</a>
+        <a class="dev__mail" href={dev.mailto}>{dev.email}</a>
+        <a class="dev__port" href={dev.portfolio} target="_blank" rel="noopener noreferrer">Ver portfólio <ArrowUpRight size={16} stroke-width={2.2} aria-hidden="true" /></a>
+      </div>
+    </aside>
     <div class="mt-6 flex flex-col gap-2 text-sm text-[var(--text-soft-on-dark)] sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Prosa Lourdes · {fullAddress}</p>
-      <p>Feito por <a class="inline-flex min-h-11 items-center font-medium text-[var(--accent)] underline underline-offset-4 hover:text-white" href="https://mariabdev.netlify.app/" target="_blank" rel="noopener noreferrer">Maria Brito</a> · ver portfólio</p>
     </div>
   </div>
 </footer>
+<style>
+  .dev { margin: 2.5rem 0 0; padding: 1.5rem; border-radius: 1.5rem; background: color-mix(in srgb, var(--text-on-dark) 7%, transparent); border: 1px solid var(--line-on-dark); display: grid; gap: 1.4rem; }
+  .dev__kicker { margin: 0 0 .5rem; font-size: .9rem; color: var(--text-soft-on-dark); }
+  .dev__kicker a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .dev__kicker a:hover { color: #fff; }
+  .dev__title { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; margin: 0 0 .6rem; color: var(--text-on-dark); }
+  .dev__lead { margin: 0; color: var(--text-soft-on-dark); max-width: 34rem; }
+  .dev__cta { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .dev__cta .btn { margin-bottom: .6rem; width: 100%; }
+  .dev__mail, .dev__port { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .3rem; }
+  .dev__mail { color: var(--accent); font-weight: 600; word-break: break-all; }
+  .dev__port { color: var(--text-soft-on-dark); }
+  .dev__mail:hover, .dev__port:hover { color: #fff; }
+  @media (min-width: 48rem) { .dev { grid-template-columns: 1fr auto; align-items: center; padding: 2rem 2.4rem; } .dev__cta .btn { width: auto; } }
+</style>
