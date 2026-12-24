@@ -135,4 +135,4 @@ Netlify, with `npm run build` as the build command, `dist/` as the publish folde
 
 ---
 
-Developed by [Maria Brito](https://mariabdev.netlify.app/)
+Developed by [Maria Brito](https://dudabrito.netlify.app/)
