@@ -136,3 +136,5 @@ Netlify, with `npm run build` as the build command, `dist/` as the publish folde
 ---
 
 Developed by [Maria Brito](https://dudabrito.netlify.app/)
+
+Want to support the developer of this site? [Buy me a coffee on Ko-fi](https://ko-fi.com/dudapbrt) ☕ Donations go to the developer, not to the restaurant.

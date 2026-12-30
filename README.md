@@ -136,3 +136,5 @@ Netlify, com build `npm run build`, pasta `dist/` e Node 24 (veja `netlify.toml`
 ---
 
 Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)
+
+Quer apoiar quem desenvolveu este site? [Me paga um café no Ko-fi](https://ko-fi.com/dudapbrt) ☕ A doação vai para quem fez o site, não para o restaurante.
