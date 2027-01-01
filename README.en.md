@@ -10,8 +10,6 @@ A static, mobile-first one-page site for a restaurant serving home-style Minas G
 ![Playwright](https://img.shields.io/badge/tests-Playwright_+_axe--core-2EAD33?logo=playwright&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=nodedotjs&logoColor=white)
 
-**Demo:** https://prosalourdesrestaurante.netlify.app/ (in Portuguese)
-
 ## Contents
 
 - [Features](#features)

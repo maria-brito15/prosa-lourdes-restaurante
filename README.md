@@ -10,8 +10,6 @@ One-page estática, mobile first, para um restaurante de comida caseira mineira 
 ![Playwright](https://img.shields.io/badge/tests-Playwright_+_axe--core-2EAD33?logo=playwright&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?logo=nodedotjs&logoColor=white)
 
-**Demo:** https://prosalourdesrestaurante.netlify.app/
-
 ## Sumário
 
 - [Funcionalidades](#funcionalidades)
